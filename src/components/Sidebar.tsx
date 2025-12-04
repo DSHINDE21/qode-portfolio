@@ -17,7 +17,7 @@ const Sidebar = () => {
       display={{ base: "none", md: "block" }}
     >
       <Text
-        fontSize="lg"
+        fontSize="2xl"
         fontWeight="700"
         mb="8"
         color={appColors.grey[900].value}

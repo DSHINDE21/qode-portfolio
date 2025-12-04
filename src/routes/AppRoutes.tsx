@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { useRoutes } from "react-router-dom";
 import Layout from "../layout";
 import { NAVIGATION_ROUTES } from "./routeConstants";
+import Home from "../pages/Home";
+import Portfolio from "../pages/Portfolio";
 
 interface RouteConfig {
   path: string;
@@ -12,11 +14,11 @@ interface RouteConfig {
 const protectedRoutes: RouteConfig[] = [
   {
     path: NAVIGATION_ROUTES.HOME,
-    element: <>Home</>,
+    element: <Home />,
   },
   {
     path: NAVIGATION_ROUTES.PORTFOLIO,
-    element: <>Portfolio</>,
+    element: <Portfolio />,
   },
 ];
 

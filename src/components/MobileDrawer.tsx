@@ -30,7 +30,7 @@ const MobileDrawer = () => {
         >
           {/* Left Text */}
           <Text
-            fontSize="lg"
+            fontSize="xl"
             fontWeight="700"
             color={appColors.grey[900].value}
           >
