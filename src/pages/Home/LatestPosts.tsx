@@ -13,7 +13,6 @@ const LatestPosts = () => {
         Latest Posts
       </Text>
 
-      {/* SimpleGrid for 1 column mobile / 2 columns desktop */}
       <SimpleGrid columns={{ base: 1, md: 2 }} gap="32px">
         {latestPosts.map((post, index) => (
           <Card.Root
@@ -24,12 +23,10 @@ const LatestPosts = () => {
             p="4"
           >
             <Card.Body>
-              {/* Date */}
               <Text fontSize="sm" color={appColors.grey[500].value}>
                 {post.date}
               </Text>
 
-              {/* Title */}
               <Text
                 fontSize="lg"
                 fontWeight="600"
@@ -39,21 +36,18 @@ const LatestPosts = () => {
                 {post.title}
               </Text>
 
-              {/* Collapsible Section */}
               <Collapsible.Root
                 open={openIndex === index}
                 onOpenChange={() =>
                   setOpenIndex(openIndex === index ? null : index)
                 }
               >
-                {/* Short Description - only show when collapsed */}
                 {openIndex !== index && (
                   <Text mt="2" fontSize="sm" color={appColors.grey[700].value}>
                     {post.description}...
                   </Text>
                 )}
 
-                {/* Trigger */}
                 <Collapsible.Trigger asChild>
                   <Text
                     mt="2"
@@ -66,7 +60,6 @@ const LatestPosts = () => {
                   </Text>
                 </Collapsible.Trigger>
 
-                {/* Full Content */}
                 <Collapsible.Content>
                   <Box mt="3">
                     <Text

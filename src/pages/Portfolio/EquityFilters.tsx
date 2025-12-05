@@ -29,7 +29,6 @@ const EquityFilters = ({
       gap="4"
       mb="4"
     >
-      {/* Left: Live since + Reset */}
       <Flex align="center" gap="3">
         <Text fontSize="sm" color={appColors.grey[700].value}>
           Live since {liveSince}
@@ -41,17 +40,15 @@ const EquityFilters = ({
           color={appColors.primary[700].value}
           cursor="pointer"
           _hover={{ textDecoration: "underline" }}
-          onClick={onReset} // ✅ RESET WIRED
+          onClick={onReset}
         >
-          <RiResetLeftLine size={16} /> {/* ✅ ICON ADDED */}
+          <RiResetLeftLine size={16} />
           <Text fontSize="sm">Reset</Text>
         </Flex>
       </Flex>
 
-      {/* Right: Date Inputs */}
       <Flex direction="column" gap="1" w={{ base: "100%", md: "auto" }}>
         <Flex gap="3" w={{ base: "100%", md: "auto" }}>
-          {/* From Date */}
           <Box w={{ base: "100%", md: "160px" }}>
             <Text fontSize="xs" mb="1" color={appColors.grey[700].value}>
               From date
@@ -75,7 +72,6 @@ const EquityFilters = ({
             />
           </Box>
 
-          {/* To Date */}
           <Box w={{ base: "100%", md: "160px" }}>
             <Text fontSize="xs" mb="1" color={appColors.grey[700].value}>
               To date

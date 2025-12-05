@@ -32,7 +32,6 @@ const HomeCards = () => {
                   {card.title}
                 </Text>
 
-                {/* Icon clickable but independent */}
                 <Box
                   as="a"
                   href={card.url}

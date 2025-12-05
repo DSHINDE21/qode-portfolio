@@ -9,7 +9,6 @@ export const useEquityCurve = (navHistory: NavPoint[]) => {
   return useMemo(() => {
     if (!navHistory || navHistory.length === 0) return [];
 
-    // Sort oldest → newest
     const sorted = [...navHistory].sort(
       (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
     );
@@ -23,12 +22,12 @@ export const useEquityCurve = (navHistory: NavPoint[]) => {
 
       if (p.nav > peak) peak = p.nav;
 
-      const dd = ((p.nav - peak) / peak) * 100; // drawdown %
+      const dd = ((p.nav - peak) / peak) * 100;
 
       return {
         date: p.date,
-        nav: indexed, // green line
-        dd: dd, // red negative chart
+        nav: indexed,
+        dd: dd,
       };
     });
 

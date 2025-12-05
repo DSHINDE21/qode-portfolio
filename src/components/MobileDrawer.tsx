@@ -28,7 +28,6 @@ const MobileDrawer = () => {
           borderBottom={`1px solid ${appColors.grey[200].value}`}
           zIndex={50}
         >
-          {/* Left Text */}
           <Text
             fontSize="xl"
             fontWeight="700"
@@ -37,7 +36,6 @@ const MobileDrawer = () => {
             Qode Portfolio
           </Text>
 
-          {/* Right Hamburger */}
           <IconButton aria-label="open-menu" size="md" variant="ghost">
             <FiMenu />
           </IconButton>

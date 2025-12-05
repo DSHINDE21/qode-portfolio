@@ -64,14 +64,17 @@ const TrailingReturns = () => {
       border={`1px solid ${appColors.grey[200].value}`}
       bg="white"
       borderRadius="md"
-      p="4"
+      p={{ base: "3", md: "4" }}
       mt="8"
-      width="100%"
+      w="100%"
       overflowX="auto"
     >
-      {/* Header Row */}
       <Flex justify="space-between" align="center" mb="4">
-        <Text fontSize="lg" fontWeight="700" color={appColors.grey[700].value}>
+        <Text
+          fontSize={{ base: "md", md: "lg" }}
+          fontWeight="700"
+          color={appColors.grey[700].value}
+        >
           Trailing Returns
         </Text>
 
@@ -80,16 +83,17 @@ const TrailingReturns = () => {
         </IconButton>
       </Flex>
 
-      <Table.Root size="sm" w="100%" tableLayout="fixed">
+      <Table.Root size="sm" w="100%" tableLayout="fixed" minW="850px">
         <Table.Header>
           <Table.Row>
             {columns.map((col, index) => (
               <Table.ColumnHeader
                 key={col}
-                fontSize="sm"
+                fontSize={{ base: "xs", md: "sm" }}
                 color={appColors.grey[500].value}
                 whiteSpace="nowrap"
-                textAlign={index === 0 ? "start" : "end"} // ✅ ALIGN FIX
+                textAlign={index === 0 ? "start" : "end"}
+                px={{ base: "2", md: "3" }}
               >
                 {col}
               </Table.ColumnHeader>
@@ -100,23 +104,24 @@ const TrailingReturns = () => {
         <Table.Body>
           {rowData.map((row) => (
             <Table.Row key={row.name}>
-              {/* NAME column */}
               <Table.Cell
                 fontWeight="600"
                 color={appColors.grey[700].value}
                 textAlign="start"
+                fontSize={{ base: "xs", md: "sm" }}
+                px={{ base: "2", md: "3" }}
               >
                 {row.name}
               </Table.Cell>
 
-              {/* Numeric columns */}
               {row.values.map((value, idx) => (
                 <Table.Cell
                   key={idx}
-                  textAlign="end" // ✅ stays right-aligned
-                  fontSize="sm"
+                  textAlign="end"
+                  fontSize={{ base: "xs", md: "sm" }}
                   color={appColors.grey[700].value}
                   whiteSpace="nowrap"
+                  px={{ base: "2", md: "3" }}
                 >
                   {value}
                 </Table.Cell>
@@ -126,7 +131,11 @@ const TrailingReturns = () => {
         </Table.Body>
       </Table.Root>
 
-      <Text mt="3" fontSize="xs" color={appColors.grey[500].value}>
+      <Text
+        mt="3"
+        fontSize={{ base: "10px", md: "xs" }}
+        color={appColors.grey[500].value}
+      >
         Note: Returns above 1 year are annualised.
       </Text>
     </Box>

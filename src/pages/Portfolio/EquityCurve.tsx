@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/set-state-in-render */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Box, Text } from "@chakra-ui/react";
 import {
   LineChart,
@@ -17,7 +19,6 @@ import EquityFilters from "./EquityFilters";
 
 const toTime = (dateStr: string) => new Date(`${dateStr}T00:00:00Z`).getTime();
 
-// Benchmark generator
 const generateBenchmark = (data: any[]) => {
   const start = data[0].nav;
   return data.map((p, i) => {
@@ -34,7 +35,6 @@ const EquityCurve = () => {
   const fullChartData = useMemo(() => {
     if (!navHistory.length) return [];
 
-    // ✅ Always sort OLDEST → LATEST
     const sorted = [...navHistory].sort(
       (a, b) => toTime(a.date) - toTime(b.date)
     );
@@ -52,8 +52,8 @@ const EquityCurve = () => {
       const dd = ((focused - peak) / peak) * 100;
 
       return {
-        date: p.date, // keep original string for chart
-        time: toTime(p.date), // ✅ ADD NUMERIC TIME FOR FILTERING
+        date: p.date,
+        time: toTime(p.date),
         focused,
         benchmark: benchmark[i],
         dd,
@@ -166,7 +166,6 @@ const EquityCurve = () => {
         </ResponsiveContainer>
       </Box>
 
-      {/* ==================== DRAWDOWN CHART ==================== */}
       <Box width="100%" height="140px" mt="6">
         <ResponsiveContainer>
           <AreaChart data={chartData}>
