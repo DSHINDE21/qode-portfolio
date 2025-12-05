@@ -59,6 +59,8 @@ const TrailingReturns = () => {
     },
   ];
 
+  const DD_INDEX = columns.indexOf("DD");
+
   return (
     <Box
       border={`1px solid ${appColors.grey[200].value}`}
@@ -91,9 +93,15 @@ const TrailingReturns = () => {
                 key={col}
                 fontSize={{ base: "xs", md: "sm" }}
                 color={appColors.grey[500].value}
+                bg={appColors.grey[100].value}
                 whiteSpace="nowrap"
                 textAlign={index === 0 ? "start" : "end"}
                 px={{ base: "2", md: "3" }}
+                borderLeft={
+                  index === DD_INDEX
+                    ? `2px solid ${appColors.grey[200].value}`
+                    : "none"
+                }
               >
                 {col}
               </Table.ColumnHeader>
@@ -114,18 +122,27 @@ const TrailingReturns = () => {
                 {row.name}
               </Table.Cell>
 
-              {row.values.map((value, idx) => (
-                <Table.Cell
-                  key={idx}
-                  textAlign="end"
-                  fontSize={{ base: "xs", md: "sm" }}
-                  color={appColors.grey[700].value}
-                  whiteSpace="nowrap"
-                  px={{ base: "2", md: "3" }}
-                >
-                  {value}
-                </Table.Cell>
-              ))}
+              {row.values.map((value, idx) => {
+                const actualIndex = idx + 1;
+
+                return (
+                  <Table.Cell
+                    key={idx}
+                    textAlign="end"
+                    fontSize={{ base: "xs", md: "sm" }}
+                    color={appColors.grey[700].value}
+                    whiteSpace="nowrap"
+                    px={{ base: "2", md: "3" }}
+                    borderLeft={
+                      actualIndex === DD_INDEX
+                        ? `2px solid ${appColors.grey[200].value}`
+                        : "none"
+                    }
+                  >
+                    {value}
+                  </Table.Cell>
+                );
+              })}
             </Table.Row>
           ))}
         </Table.Body>
